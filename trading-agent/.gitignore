@@ -1,0 +1,11 @@
+# Runtime data stays on the PC that runs the agent, never in git.
+data/*.json
+data/plans/*.json
+data/shadow/
+logs/*
+!logs/.keep
+reports/*
+!reports/.keep
+STOP
+__pycache__/
+*.tmp

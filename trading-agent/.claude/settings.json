@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__robinhood-trading",
+      "WebSearch",
+      "Read",
+      "Bash(python tools/state.py snapshot:*)",
+      "Bash(python tools/state.py status)",
+      "Bash(python tools/plan.py add:*)",
+      "Bash(python tools/plan.py list)",
+      "Bash(python tools/journal.py open:*)",
+      "Bash(python tools/journal.py stop:*)",
+      "Bash(python tools/journal.py partial:*)",
+      "Bash(python tools/journal.py close:*)",
+      "Bash(python tools/journal.py summary:*)",
+      "Bash(python tools/shadow.py snapshot:*)",
+      "Bash(python tools/shadow.py check:*)",
+      "Bash(python tools/indicators.py:*)",
+      "Bash(python tools/daily_outlook.py:*)",
+      "Write(reports/**)"
+    ],
+    "deny": [
+      "mcp__robinhood-trading__place_option_order",
+      "mcp__robinhood-trading__place_crypto_order",
+      "mcp__robinhood-trading__exercise_option",
+      "Bash(python tools/state.py reset-kill:*)",
+      "Edit(config.json)",
+      "Write(config.json)",
+      "Edit(tools/**)",
+      "Write(tools/**)",
+      "Edit(data/**)",
+      "Write(data/**)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(CLAUDE.md)",
+      "Write(CLAUDE.md)",
+      "WebFetch",
+      "Bash(python tools/notify.py:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*[Rr]obinhood.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/risk_gate.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

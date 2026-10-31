@@ -1,0 +1,62 @@
+{
+  "account_number": "REPLACE_WITH_YOUR_AGENT_ACCOUNT_NUMBER",
+  "mode": "shadow",
+  "_mode_help": "shadow = paper trading: real Robinhood quotes, simulated fills, no real orders, separate data under data/shadow/. auto = real orders allowed inside the limits below. Stay in shadow until the scorecard passes (30+ paper trades, 100% rule compliance).",
+
+  "shadow": {
+    "paper_start_equity": 5000,
+    "slippage_pct": 0.05,
+    "_help": "Paper balance used in shadow mode. Set it to what you plan to fund the live account with, so paper sizing matches live sizing. Stops fill at the stop price minus slippage."
+  },
+
+  "risk": {
+    "unit_pct": 0.25,
+    "ladder_units": [1, 1, 2, 3, 5],
+    "grade_mult": { "A+": 1.5, "A": 1.0, "B": 0.5 },
+    "max_risk_pct": 1.25,
+    "max_position_pct": 15,
+    "max_open_positions": 4,
+    "max_sector_pct": 30,
+    "max_total_open_risk_pct": 2.0,
+    "min_cash_pct": 25,
+    "min_rr": { "A": 2.0, "B": 1.0 },
+    "target_capture_pct": 50,
+    "_capture_help": "Assume only half of a planned target is captured (per Ross Cameron's own data). Setup A needs 2R planned so a half-capture still pays 1R. Used by the daily outlook's realistic best case.",
+    "max_new_entries_per_day": 2,
+    "entry_price_tolerance_pct": 0.5
+  },
+
+  "breakers": {
+    "daily_loss_pct": 1.5,
+    "consecutive_losses": 3,
+    "weekly_loss_pct": 4.0,
+    "daily_profit_stop_pct": 3.0,
+    "giveback_pct": 50,
+    "giveback_min_peak_gain_pct": 0.3,
+    "_giveback_help": "Walk-away rule: once the day has been up at least 0.3%, giving back 50% of the day's peak gain stops new entries for the day.",
+    "ladder_drop_drawdown_pct": 4.0,
+    "kill_drawdown_pct": 8.0
+  },
+
+  "ladder": {
+    "step_up_gain_pct": 5.0,
+    "min_trades_per_step": 20
+  },
+
+  "universe": {
+    "min_price": 10,
+    "min_avg_volume": 2000000,
+    "blocked_symbols": []
+  },
+
+  "_time_help": "Times are your PC's local time (Mountain). Entries only inside these windows.",
+  "entry_windows_local": [["08:00", "12:35"]],
+  "snapshot_max_age_minutes": 20,
+
+  "_holidays_help": "NYSE full-day closures. Check nyse.com each December and update.",
+  "market_holidays": [
+    "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
+    "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"
+  ]
+}
